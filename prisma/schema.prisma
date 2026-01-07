@@ -43,6 +43,7 @@ model Application {
   address                 String
   totalScore              Float                    @default(0)
   riskStatus              RiskStatus
+  isDeleted               Boolean                  @default(false)
   createdAt               DateTime                 @default(now())
   updatedAt               DateTime                 @updatedAt
   applicationInformations ApplicationInformation[]
