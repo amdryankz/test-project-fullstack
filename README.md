@@ -67,12 +67,6 @@ npm run build
 npm run start
 ```
 
-## Authentication Notes
-
-- The login endpoint returns a JWT token. The client UI stores the token in `localStorage` and some API calls also rely on cookies.
-- Client requests in the UI use `fetch(..., { credentials: 'include' })` so cookies will be sent when present.
-- The logout endpoint clears the `token` cookie on the server; the client should also remove the token from `localStorage` after logout.
-
 ## API Documentation
 
 Base URL: `http://localhost:3000`
@@ -90,16 +84,6 @@ All endpoints accept and return JSON unless noted.
 
   - Body: `{ "email": "user@example.com", "password": "secret" }`
   - Response: `{ token: "<jwt>" }`
-  - Client behavior: store token locally (e.g. `localStorage.setItem('token', token)`)
-
-- POST `/api/auth/logout`
-
-  - Removes server-side `token` cookie (if set).
-  - Response: `{ message: "Logout successful" }`
-  - Example (curl):
-    ```bash
-    curl -X POST -b cookies.txt http://localhost:3000/api/auth/logout
-    ```
 
 ### Groups
 
