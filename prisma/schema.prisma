@@ -20,3 +20,72 @@ model User {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
+
+enum Gender {
+  LAKI_LAKI
+  PEREMPUAN
+}
+
+enum RiskStatus {
+  HIGH
+  MEDIUM
+  LOW
+}
+
+model Application {
+  id                      Int                      @id @default(autoincrement())
+  no                      Int                      @unique
+  name                    String
+  birthPlace              String
+  birthDate               DateTime
+  gender                  Gender
+  postCode                Int
+  address                 String
+  totalScore              Float                    @default(0)
+  riskStatus              RiskStatus
+  createdAt               DateTime                 @default(now())
+  updatedAt               DateTime                 @updatedAt
+  applicationInformations ApplicationInformation[]
+}
+
+model ApplicationInformation {
+  id                Int             @id @default(autoincrement())
+  applicationId     Int
+  application       Application     @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  groupItemOptionId Int
+  groupItemOption   GroupItemOption @relation(fields: [groupItemOptionId], references: [id], onDelete: Cascade)
+  sumWeight         Float           @default(0)
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+}
+
+model Group {
+  id         Int         @id @default(autoincrement())
+  name       String
+  weight     Int         @default(0)
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+  groupItems GroupItem[]
+}
+
+model GroupItem {
+  id               Int               @id @default(autoincrement())
+  name             String
+  weight           Int               @default(0)
+  groupId          Int
+  group            Group             @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  groupItemOptions GroupItemOption[]
+}
+
+model GroupItemOption {
+  id                      Int                      @id @default(autoincrement())
+  name                    String
+  weight                  Int                      @default(0)
+  groupItemId             Int
+  groupItem               GroupItem                @relation(fields: [groupItemId], references: [id], onDelete: Cascade)
+  createdAt               DateTime                 @default(now())
+  updatedAt               DateTime                 @updatedAt
+  applicationInformations ApplicationInformation[]
+}
