@@ -83,6 +83,7 @@ export default class ApplicationRepository {
         totalScore: data.totalScore,
         riskStatus: data.riskStatus,
         applicationInformations: {
+          deleteMany: {},
           create: data.optionIds.map(id => ({
             groupItemOptionId: id
           }))
